@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="sn.safenest.ui.controller.UserMainController">
+
+    <!-- Top bar -->
+    <top>
+        <HBox spacing="10" style="-fx-background-color: #263238;">
+            <padding>
+                <Insets top="10" right="15" bottom="10" left="15"/>
+            </padding>
+
+            <Label text="SafeNest - Homeowner Panel"
+                   style="-fx-text-fill: white; -fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+            <Pane HBox.hgrow="ALWAYS"/>
+
+            <Label fx:id="currentUserLabel"
+                   text="Logged in as: user@safenest.com"
+                   style="-fx-text-fill: #CFD8DC;"/>
+
+            <Button text="Logout"
+                    fx:id="logoutButton"
+                    style="-fx-background-color: #FF5252; -fx-text-fill: white;"
+                    onAction="#onLogoutClicked"/>
+        </HBox>
+    </top>
+
+    <!-- Left navigation -->
+    <left>
+        <VBox spacing="8" style="-fx-background-color: #37474F;">
+            <padding>
+                <Insets top="15" right="10" bottom="15" left="10"/>
+            </padding>
+
+            <Button text="Dashboard"
+                    fx:id="dashboardButton"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: white;"
+                    onAction="#onDashboardClicked"/>
+
+            <Button text="Devices"
+                    fx:id="devicesButton"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: white;"
+                    onAction="#onDevicesClicked"/>
+
+            <Button text="Alerts"
+                    fx:id="alertsButton"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: white;"
+                    onAction="#onAlertsClicked"/>
+
+            <Button text="Schedules"
+                    fx:id="schedulesButton"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: white;"
+                    onAction="#onSchedulesClicked"/>
+
+            <Button text="History"
+                    fx:id="historyButton"
+                    maxWidth="Infinity"
+                    style="-fx-background-color: transparent; -fx-text-fill: white;"
+                    onAction="#onHistoryClicked"/>
+        </VBox>
+    </left>
+
+    <!-- Center content area -->
+    <center>
+        <StackPane fx:id="contentArea">
+            <Label text="Welcome to SafeNest! (Dashboard placeholder)"
+                   style="-fx-font-size: 16px;"/>
+        </StackPane>
+    </center>
+
+</BorderPane>

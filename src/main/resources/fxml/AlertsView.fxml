@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="sn.safenest.ui.controller.AlertsController">
+
+    <top>
+        <HBox spacing="10">
+            <padding>
+                <Insets top="15" right="20" bottom="10" left="20"/>
+            </padding>
+
+            <Label text="Alerts"
+                   style="-fx-font-size: 20px; -fx-font-weight: bold;"/>
+
+            <Pane HBox.hgrow="ALWAYS"/>
+
+            <Button text="Acknowledge Selected"
+                    fx:id="ackSelectedButton"
+                    onAction="#onAcknowledgeSelected"/>
+
+            <Button text="Acknowledge All Active"
+                    fx:id="ackAllButton"
+                    onAction="#onAcknowledgeAll"/>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="0" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <TableView fx:id="alertsTable" prefHeight="400">
+                <columns>
+                    <TableColumn fx:id="timeColumn" text="Time" prefWidth="160"/>
+                    <TableColumn fx:id="sourceColumn" text="Source" prefWidth="200"/>
+                    <TableColumn fx:id="messageColumn" text="Message" prefWidth="350"/>
+                    <TableColumn fx:id="severityColumn" text="Severity" prefWidth="100"/>
+                    <TableColumn fx:id="statusColumn" text="Status" prefWidth="120"/>
+                </columns>
+            </TableView>
+
+            <Label fx:id="infoLabel"
+                   text="Active alerts are shown here."
+                   style="-fx-text-fill: #616161;"/>
+        </VBox>
+    </center>
+
+</BorderPane>

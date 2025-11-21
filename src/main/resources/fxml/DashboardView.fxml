@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="sn.safenest.ui.controller.DashboardController">
+
+    <!-- Header -->
+    <top>
+        <VBox spacing="4">
+            <padding>
+                <Insets top="15" right="20" bottom="10" left="20"/>
+            </padding>
+
+            <Label text="Dashboard"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+            <Label text="Overview of your SafeNest system status, devices, and recent activity."
+                   style="-fx-text-fill: #616161;"/>
+        </VBox>
+    </top>
+
+    <!-- Main content -->
+    <center>
+        <VBox spacing="15">
+            <padding>
+                <Insets top="0" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <!-- Top cards row -->
+            <HBox spacing="15">
+
+                <!-- System Status card -->
+                <VBox spacing="8"
+                      style="-fx-background-color: #ECEFF1; -fx-padding: 10; -fx-background-radius: 6;">
+                    <Label text="System Status"
+                           style="-fx-font-weight: bold;"/>
+
+                    <Label fx:id="systemStatusLabel"
+                           text="..."
+                           style="-fx-font-size: 14px;"/>
+
+                    <HBox spacing="8">
+                        <Button text="Arm"
+                                onAction="#onArmSystem"
+                                style="-fx-background-color: #4CAF50; -fx-text-fill: white;"/>
+
+                        <Button text="Disarm"
+                                onAction="#onDisarmSystem"
+                                style="-fx-background-color: #FF5252; -fx-text-fill: white;"/>
+                    </HBox>
+                </VBox>
+
+                <!-- Devices summary card -->
+                <VBox spacing="5"
+                      style="-fx-background-color: #ECEFF1; -fx-padding: 10; -fx-background-radius: 6;">
+                    <Label text="Devices"
+                           style="-fx-font-weight: bold;"/>
+
+                    <Label fx:id="deviceCountLabel"
+                           text="Total devices: 0"/>
+
+                    <Label fx:id="onlineCountLabel"
+                           text="Online: 0"/>
+
+                    <Label fx:id="offlineCountLabel"
+                           text="Offline: 0"/>
+                </VBox>
+
+                <!-- Alerts summary card -->
+                <VBox spacing="5"
+                      style="-fx-background-color: #ECEFF1; -fx-padding: 10; -fx-background-radius: 6;">
+                    <Label text="Alerts"
+                           style="-fx-font-weight: bold;"/>
+
+                    <Label fx:id="activeAlertsLabel"
+                           text="Active alerts: 0"/>
+
+                    <Label fx:id="recentAlertLabel"
+                           text="Last alert: None"/>
+                </VBox>
+            </HBox>
+
+            <!-- Recent events table -->
+            <VBox spacing="8">
+                <Label text="Recent Events"
+                       style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+                <TableView fx:id="recentEventsTable" prefHeight="350">
+                    <columns>
+                        <TableColumn fx:id="timeColumn" text="Time" prefWidth="150"/>
+                        <TableColumn fx:id="typeColumn" text="Type" prefWidth="120"/>
+                        <TableColumn fx:id="sourceColumn" text="Source" prefWidth="200"/>
+                        <TableColumn fx:id="detailColumn" text="Details" prefWidth="300"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </VBox>
+    </center>
+
+</BorderPane>

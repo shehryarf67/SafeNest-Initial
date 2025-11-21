@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="sn.safenest.ui.controller.LoginController">
+
+    <center>
+        <VBox alignment="CENTER" spacing="12">
+            <padding>
+                <Insets top="40" right="40" bottom="40" left="40"/>
+            </padding>
+
+            <!-- App title -->
+            <Label text="SafeNest Login"
+                   style="-fx-font-size: 22px; -fx-font-weight: bold;"/>
+
+            <!-- Email input -->
+            <TextField fx:id="emailField"
+                       promptText="Email"
+                       maxWidth="250"/>
+
+            <!-- Password input -->
+            <PasswordField fx:id="passwordField"
+                           promptText="Password"
+                           maxWidth="250"/>
+
+            <!-- Error message -->
+            <Label fx:id="errorLabel"
+                   textFill="red"
+                   maxWidth="250"
+                   wrapText="true"/>
+
+            <!-- Login button -->
+            <Button text="Login"
+                    onAction="#onLoginClicked"
+                    maxWidth="250"/>
+
+        </VBox>
+    </center>
+</BorderPane>
